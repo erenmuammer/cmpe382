@@ -1,0 +1,15 @@
+name: Test on Linux
+on: push
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: gcc -o hw1 CMPE382-HW1_ME-11674294060.c -Wall
+      - name: Run with N=20
+        run: echo "20" | ./hw1
+      - name: Show File1
+        run: cat File1
+      - name: Show File2
+        run: cat File2
